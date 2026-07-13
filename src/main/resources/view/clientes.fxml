@@ -1,14 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
+<BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
+<<<<<<< refs/remotes/origin/rama_leandro
             fx:controller="CONTROLLER_NAME"
             prefHeight="400.0" prefWidth="600.0">
+=======
+            fx:controller="controllers.ClientController"
+            prefHeight="450.0" prefWidth="600.0">
+>>>>>>> local
 
-</AnchorPane>
+    <top>
+        <GridPane hgap="10" vgap="10" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Apellido:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtApellido" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Telefono:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtTelefono" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="txtEmail" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                <Button text="Guardar" onAction="#guardarCliente"/>
+                <Button text="Actualizar" onAction="#actualizarCliente"/>
+                <Button text="Eliminar" onAction="#eliminarCliente"/>
+                <Button text="Limpiar" onAction="#limpiarCampos"/>
+            </HBox>
+        </GridPane>
+    </top>
+
+    <center>
+        <TableView fx:id="tablaClientes" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50">
+                    <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="130">
+                    <cellValueFactory><PropertyValueFactory property="nombre"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colApellido" text="Apellido" prefWidth="130">
+                    <cellValueFactory><PropertyValueFactory property="apellido"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colTelefono" text="Telefono" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="telefono"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="150">
+                    <cellValueFactory><PropertyValueFactory property="email"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </center>
+
+</BorderPane>
